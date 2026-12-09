@@ -21,6 +21,17 @@
     return { x: x * edge, y: y * edge, endX: x * (edge + 145), endY: y * (edge + 145) + 45, turn: i * 47 };
   });
   const demo = { name: '深海鲸会梦到兜帽人吗', date: new Date(Date.now() + 8 * 3600000).toISOString().slice(0, 10), score: 100, label: '天选', blessing: '愿那些尚未说出口的期待，都在今天得到温柔的回应。', seed: '8f31b2', serial: 'PREVIEW · 仅供预览' };
+  // 八句固定祝福按语义断行；保留文案原文和链接协议。
+  const blessingBreaks = {
+    '愿那些尚未说出口的期待，都在今天得到温柔的回应。': '愿那些尚未说出口的期待，\n都在今天得到温柔的回应。',
+    '愿你认真种下的心愿，在某个清晨悄悄开花。': '愿你认真种下的心愿，\n在某个清晨悄悄开花。',
+    '愿你有所奔赴，也有闲暇，看一朵云慢慢经过。': '愿你有所奔赴，也有闲暇，\n看一朵云慢慢经过。',
+    '愿重逢不必等太久，想说的话，都来得及说。': '愿重逢不必等太久，\n想说的话，都来得及说。',
+    '愿你所珍惜的，恰好也在温柔地珍惜着你。': '愿你所珍惜的，\n恰好也在温柔地珍惜着你。',
+    '愿你推开窗时，风里已有远方捎来的消息。': '愿你推开窗时，\n风里已有远方捎来的消息。',
+    '愿故事翻过这一页，下一行，恰好写着你的欢喜。': '愿故事翻过这一页，\n下一行，恰好写着你的欢喜。',
+    '愿你偶然想起今天，嘴角仍有一点藏不住的笑意。': '愿你偶然想起今天，\n嘴角仍有一点藏不住的笑意。'
+  };
   let view = { x: 38, y: 32, rx: 0, ry: 0, light: .72 };
   let aim = null, returnAt = 0, returnTimer, motionPhase = 'rest', wakeMotion = () => {};
   $: seed = parseInt(String(card?.seed || '8f31b2').slice(0, 6), 16) || 1;
@@ -289,7 +300,7 @@
                 <div class="who"><div class="overline">这份幸运，属于</div><div class="name" class:long={nameUnits > 24} class:very-long={nameUnits > 50}>{card.name}</div></div>
               </section>
               <div class="rule"><span>✦</span></div>
-              <section class="blessing"><p>{card.blessing}</p></section>
+              <section class="blessing"><p>{blessingBreaks[card.blessing] || card.blessing}</p></section>
               <footer>
                 <div class="record"><strong>{card.date.replaceAll('-', ' / ')}</strong></div>
                 {#if qr}<div class="qr"><img src={qr} alt="当日互动卡二维码"/><span>当日互动</span></div>{:else}<div class="collected">满分限定<span>特别纪念</span></div>{/if}

@@ -78,7 +78,7 @@ body { background: radial-gradient(ellipse at 50% 36%, #35332f, #111418 75%); co
 .rule:before, .rule:after { content: ""; height: 1px; flex: 1; background: linear-gradient(90deg, transparent, #a77d3d80); }
 .rule:after { transform: rotate(180deg); }
 .blessing { min-height: 148px; padding: 24px; text-align: center; display: flex; align-items: center; justify-content: center; flex: none; }
-.blessing p { margin: 0; font-size: 33px; font-weight: 600; line-height: 1.75; color: #654c2e; letter-spacing: 1.5px; overflow-wrap: anywhere; text-wrap: balance; text-shadow: 0 1px #fff7e7; }
+.blessing p { margin: 0; font-size: 33px; font-weight: 600; line-height: 1.75; color: #654c2e; letter-spacing: 1.5px; white-space: pre-line; overflow-wrap: normal; line-break: strict; text-wrap: balance; text-shadow: 0 1px #fff7e7; }
 footer { display: flex; align-items: center; justify-content: space-between; padding: 20px 54px 18px; gap: 20px; margin-top: auto; min-height: 124px; flex: none; border-top: 1px solid #a981433d; }
 .record { display: flex; flex-direction: column; gap: 9px; min-width: 0; }
 .record strong { font-family: "Cinzel", Georgia, serif; font-size: 30px; font-weight: 600; letter-spacing: 1px; color: #73532a; }
